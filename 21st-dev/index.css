@@ -1,0 +1,182 @@
+.smoky-button {
+  position: relative;
+  display: flex;
+  width: min(460px, 100%);
+  height: 92px;
+  padding: 0;
+  overflow: hidden;
+  color: #101010;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #d9d9dc;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%), 0 10px 26px rgb(0 0 0 / 9%);
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.smoky-button__canvas {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: scale(1.06);
+  transform-origin: center;
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 300ms ease;
+}
+
+.smoky-button__copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 42%;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  height: 100%;
+  padding: 0 30px;
+  overflow: hidden;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.smoky-button__label {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.smoky-button__status {
+  color: #686868;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.smoky-button:hover {
+  border-color: #c9c9c9;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 8%), 0 18px 42px rgb(0 0 0 / 14%);
+  transform: translateY(-2px);
+}
+
+.smoky-button:hover .smoky-button__canvas {
+  filter: saturate(1.08) contrast(1.04);
+  transform: scale(1.14) rotate(0.5deg);
+}
+
+.smoky-button:active {
+  box-shadow: 0 6px 18px rgb(0 0 0 / 10%);
+  transform: translateY(0);
+}
+
+.smoky-button:focus-visible {
+  outline: 3px solid rgb(0 47 167 / 32%);
+  outline-offset: 4px;
+}
+
+.smoky-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.smoky-demo {
+  display: grid;
+  min-height: 100vh;
+  padding: 24px;
+  background: #ffffff;
+  place-items: center;
+}
+
+.smoky-demo__content {
+  display: grid;
+  width: min(460px, 100%);
+  gap: 28px;
+}
+
+.smoky-demo__controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-top: 16px;
+  border-top: 1px solid #e5e5e5;
+  gap: 12px;
+}
+
+.smoky-color-control {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  min-width: 0;
+  color: #171717;
+  gap: 8px;
+}
+
+.smoky-color-control input {
+  width: 34px;
+  height: 34px;
+  padding: 2px;
+  background: #ffffff;
+  border: 1px solid #d5d5d5;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.smoky-color-control__text {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.smoky-color-control__name {
+  overflow: hidden;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smoky-color-control code {
+  color: #737373;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+@media (max-width: 480px) {
+  .smoky-button {
+    height: 74px;
+  }
+
+  .smoky-button__copy {
+    flex-basis: 48%;
+    padding: 0 18px;
+  }
+
+  .smoky-button__label {
+    font-size: 16px;
+  }
+
+  .smoky-button__status {
+    font-size: 11px;
+  }
+
+  .smoky-demo {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smoky-button,
+  .smoky-button__canvas {
+    transition: none;
+  }
+}
